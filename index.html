@@ -404,11 +404,14 @@ details.fold .fold-body{padding:0 14px 13px;}
 </noscript>
 <div id="zaloErrBanner" style="display:none;margin:12px;padding:13px;border-radius:12px;background:#FEECEC;color:#7F1D1D;border:1px solid #FCA5A5;font-family:system-ui,sans-serif;font-size:14px;line-height:1.5;"></div>
 <script>
-window.addEventListener("error", function(){
+window.addEventListener("error", function(ev){
   var el = document.getElementById("zaloErrBanner");
-  if(el){
+  if(!el) return;
+  if(ev && ev.message){
     el.style.display = "block";
-    el.innerHTML = "<strong>Không tải được hết tính năng trên trình duyệt trong Zalo.</strong><br>Em chạm biểu tượng <strong>⋮</strong> hoặc <strong>•••</strong> góc trên bên phải → chọn <strong>Mở bằng trình duyệt</strong> (Chrome / Safari) nhé.";
+    var loc = ev.lineno ? (" (dòng " + ev.lineno + (ev.colno ? (":" + ev.colno) : "") + ")") : "";
+    var safeMsg = String(ev.message).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    el.innerHTML = "<strong>Trang gặp lỗi kỹ thuật khi chạy mã" + loc + ":</strong><br><code style='word-break:break-word;'>" + safeMsg + "</code><br><span style='font-size:12px;'>Nếu em đang mở từ <strong>Zalo</strong>, hãy chạm <strong>⋮</strong> hoặc <strong>•••</strong> góc trên bên phải → chọn <strong>Mở bằng trình duyệt</strong> (Chrome / Safari).</span>";
   }
 });
 </script>
